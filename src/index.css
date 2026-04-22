@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #050505;
+  --color-brand-purple: #7b2cbf;
+  --color-brand-purple-light: #9d4edd;
+  --color-brand-green: #2d6a4f;
+  --color-brand-gray: #4a4e69;
+  --color-brand-red: #d90429;
+  --color-brand-blue: #0077b6;
+  --color-brand-glass: rgba(10, 10, 20, 0.85);
+  --color-brand-glass-border: rgba(255, 255, 255, 0.1);
+  --color-modal-bg: #1a1a1a;
+  --color-modal-border: #333333;
+  --color-shop-gold: #d4a373;
+  --color-shop-border: #582f0e;
+  --color-shop-item: #2b2d42;
+  --color-shop-item-border: #3d405b;
+  --font-logo: 'Dancing Script', cursive;
+  --font-accent: 'Georgia', serif;
+  --font-main: 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-white overflow-hidden;
+    font-family: var(--font-main);
+  }
+}
+
+/* Base Custom Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Jost:wght@400;600;800&family=Rye&display=swap');
+
+.font-logo {
+  font-family: 'Dancing Script', cursive;
+}
+
+.font-shop {
+  font-family: 'Rye', serif;
+}
+
+/* =========================================
+   ANIMATIONS & KEYFRAMES
+   ========================================= */
+
+/* Disables animations on body if 'low-graphics' class is added */
+body.low-graphics * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Loading Bar */
+@keyframes loadBar {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.animate-load-bar {
+  animation: loadBar 6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Falling Elements (Leaves/Letters) */
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.falling-element {
+  position: absolute;
+  top: -10%;
+  animation: fall linear infinite;
+  z-index: 0;
+}
+
+/* Main Menu Button Hover Effects */
+.btn-play { transition: all 0.3s ease; }
+.btn-play:hover { background-color: var(--color-brand-purple); transform: scale(1.05); }
+
+.btn-shop { transition: all 0.3s ease; position: relative; overflow: hidden; }
+.btn-shop::after {
+  content: "$"; position: absolute; right: 20px; opacity: 0; transform: translateY(20px); transition: all 0.3s ease; font-weight: bold;
+}
+.btn-shop:hover { background-color: var(--color-brand-green); transform: scale(1.05); }
+.btn-shop:hover::after { opacity: 1; transform: translateY(0); }
+
+.btn-options { transition: all 0.3s ease; position: relative; overflow: hidden; }
+.btn-options-icon {
+  position: absolute;
+  opacity: 0;
+  right: 100%;
+  transition: all 0.5s ease;
+}
+.btn-options:hover { background-color: var(--color-brand-gray); transform: scale(1.05); }
+.btn-options:hover .btn-options-icon { opacity: 1; right: 20px; animation: slideIcon 2s linear infinite alternate; }
+
+@keyframes slideIcon {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-40px) rotate(180deg); }
+}
+
+.btn-multi {
+  background: linear-gradient(to right, var(--color-brand-blue) 50%, var(--color-brand-red) 50%);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-multi-icon-left { position: absolute; left: 20px; opacity: 0; transition: all 0.3s ease; transform: translateX(-10px); }
+.btn-multi-icon-right { position: absolute; right: 20px; opacity: 0; transition: all 0.3s ease; transform: translateX(10px); }
+.btn-multi:hover { transform: scale(1.05); }
+.btn-multi:hover .btn-multi-icon-left { opacity: 1; transform: translateX(0); }
+.btn-multi:hover .btn-multi-icon-right { opacity: 1; transform: translateX(0); }
+
+@keyframes formWord {
+  0% { letter-spacing: 20px; opacity: 0; filter: blur(5px); }
+  100% { letter-spacing: 0px; opacity: 1; filter: blur(0px); }
+}
+
+.btn-about { transition: all 0.3s ease; background-color: transparent; }
+.btn-about:hover { background-color: var(--color-brand-green); letter-spacing: 2px; }
+.btn-about:hover .about-text { animation: formWord 0.5s forwards ease-out; display: inline-block; }
+
+/* Spin Wheel */
+@keyframes spinWheelAnim {
+  0% { transform: rotate(0deg); }
+  10% { transform: rotate(-10deg); }
+  100% { transform: rotate(1800deg); } /* 5 spins */
+}
+.spin-anim {
+  animation: spinWheelAnim 4s cubic-bezier(0.1, 0, 0, 1) forwards;
+}
+
+/* Redeem Input Flash */
+@keyframes flashGreen {
+  0%, 100% { background-color: var(--color-modal-bg); }
+  50% { background-color: var(--color-brand-green); }
+}
+@keyframes flashRed {
+  0%, 100%, 20%, 60% { transform: translateX(0); background-color: var(--color-modal-bg); }
+  10%, 50% { transform: translateX(-5px); background-color: var(--color-brand-red); }
+  30%, 70% { transform: translateX(5px); background-color: var(--color-brand-red); }
+}
+
+.redeem-success { animation: flashGreen 1s ease; }
+.redeem-error { animation: flashRed 0.6s ease; }
+
+/* Custom Wood background for shop */
+.bg-wood {
+  background-color: var(--color-brand-bg);
+}
+
+/* Modals */
+.overlay {
+  background-color: rgba(0,0,0,0.8);
+  backdrop-filter: blur(5px);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-10px) translateX(10px); }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
